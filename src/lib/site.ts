@@ -60,6 +60,7 @@ export const certifications = [
   { code: "CKS", name: "Certified Kubernetes Security Specialist" },
   { code: "KCNA", name: "Kubernetes and Cloud Native Associate" },
   { code: "KCSA", name: "Kubernetes and Cloud Native Security Associate" },
+  { code: "PSE", name: "GitLab Certified Professional Services Engineer" },
 ];
 
 export const skills = [
