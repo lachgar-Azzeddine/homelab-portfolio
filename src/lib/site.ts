@@ -11,14 +11,24 @@ export const person = {
 };
 
 export const summary =
-  "DevOps engineer in a regulated Medtech environment and Kubestronaut. I design multi-tenant Kubernetes platforms that are zero-trust by default and energy-aware: every tenant is measured in watts and held to a budget. I contribute fixes upstream to the CNCF projects I build on.";
+  "DevOps engineer and Kubestronaut. I design multi-tenant Kubernetes platforms that are zero-trust by default and energy-aware: every tenant is measured in watts and held to a budget. I contribute fixes upstream to the CNCF projects I build on.";
 
 export const experience = [
   {
     role: "DevOps Engineer",
+    org: "",
+    place: "Casablanca",
+    when: "Sep 2026 – present",
+    points: [
+      "Moving microservices from manual deployments to GitOps on Kubernetes: every release versioned and automated.",
+      "Building the Kubernetes and GitOps platform that deploys them in a consistent, auditable and secure way.",
+    ],
+  },
+  {
+    role: "DevOps Engineer",
     org: "Omnishore",
     place: "Casablanca",
-    when: "Nov 2025 – present",
+    when: "Nov 2025 – Aug 2026",
     points: [
       "Kubernetes operations for a Medtech production environment, across several environments.",
       "Infrastructure automation with Ansible, and CI/CD pipelines for containerised applications.",
@@ -34,15 +44,6 @@ export const experience = [
       "Built a sovereign DevOps platform from scratch: GitLab CE, RKE2, Argo CD, Harbor, SonarQube, Helm and Sealed Secrets.",
       "Migrated the team's source control from GitHub to GitLab and rebuilt the CI/CD pipelines end to end.",
       "Ran Argo CD's app-of-apps pattern at team scale.",
-    ],
-  },
-  {
-    role: "Intern",
-    org: "Datalink",
-    place: "Casablanca",
-    when: "Jun 2024 – Sep 2024",
-    points: [
-      "Deployed a local language model for internal developers on hardware without a GPU, tuning inference and serving to fit.",
     ],
   },
 ];
@@ -112,13 +113,6 @@ export const journey = [
     body: "Computer networks and intelligent telecommunication systems. The signal became data, and the data started moving between machines. Routing, protocols, and the habit of following a packet end to end when something breaks.",
   },
   {
-    when: "2024",
-    tag: "Inference",
-    title: "A language model without a GPU",
-    wave: "M0 22 L10 22 L14 8 L20 26 L26 14 L34 18 L44 10 L54 16 L64 12 L72 14",
-    body: "Internship at Datalink: a local LLM for internal developers, on hardware that was never meant for it. My first lesson in the gap between \"it works on my laptop\" and \"it runs reliably for a team\".",
-  },
-  {
     when: "2025",
     tag: "Platform",
     title: "A DevOps platform from scratch",
@@ -128,9 +122,9 @@ export const journey = [
   {
     when: "2025 – now",
     tag: "Production",
-    title: "DevOps engineer in Medtech",
+    title: "Kubernetes in production",
     wave: "M0 15 H20 L24 6 L28 24 L32 15 H44 L48 6 L52 24 L56 15 H72",
-    body: "Omnishore, Casablanca. Kubernetes in a regulated field, where supply chain integrity, least privilege and audit trails are daily work, not a slide. Along the way, all five CNCF Kubernetes certifications.",
+    body: "Omnishore, Casablanca: Kubernetes in a regulated Medtech field, where supply chain integrity, least privilege and audit trails are daily work, not a slide. Along the way, all five CNCF Kubernetes certifications. Since September 2026, moving microservices from manual deployments to GitOps.",
   },
   {
     when: "2026",

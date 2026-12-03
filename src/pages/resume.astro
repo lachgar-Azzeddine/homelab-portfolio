@@ -30,7 +30,7 @@ const merged = contributions.filter((c) => c.status === "merged");
       <h2>Experience</h2>
       {experience.map((x) => (
         <div class="item">
-          <div class="item-head"><h3>{x.role}, {x.org} <span>{x.place}</span></h3><span class="when">{x.when}</span></div>
+          <div class="item-head"><h3>{x.role}{x.org && `, ${x.org}`} <span>{x.place}</span></h3><span class="when">{x.when}</span></div>
           <ul>{x.points.map((p) => <li>{p}</li>)}</ul>
         </div>
       ))}
