@@ -77,7 +77,7 @@ export const projects = [
     url: "https://github.com/lachgar-Azzeddine/joule-budget",
     line: "An energy budget for each Kubernetes tenant.",
     body: "Quotas cap how much capacity a tenant can hold. joule-budget caps how much energy it spends. It measures each tenant's joules every minute, and when the daily budget runs out it puts the tenant to sleep: its control plane and workloads scale to zero, the tenant is cordoned, and its worker machines are powered off. Everything wakes at the next window.",
-    facts: ["Go, controller-runtime", "Signed images, SLSA build provenance"],
+    facts: ["Go, controller-runtime", "v0.1.0, Helm chart on ghcr.io", "Signed image and chart, SLSA provenance", "10-minute quickstart on kind"],
   },
   {
     name: "kamaji-trustd",
@@ -95,6 +95,8 @@ export const contributions = [
   { project: "Kamaji", url: "https://github.com/clastix/kamaji/pull/1433", what: "The network profile default now applies its port default.", status: "merged" },
   { project: "Kamaji", url: "https://github.com/clastix/kamaji/pull/1432", what: "Guide: hosted control planes under the restricted Pod Security Standard.", status: "merged" },
   { project: "Capsule", url: "https://github.com/projectcapsule/capsule/pull/2317", what: "Parallel creates can no longer push a tenant past its namespace quota.", status: "in review" },
+  { project: "Argo Rollouts", url: "https://github.com/argoproj/argo-rollouts/pull/5262", what: "An experiment that asks for a Service it cannot have now says why.", status: "in review" },
+  { project: "talos-csr-signer", url: "https://github.com/clastix/talos-csr-signer/pull/16", what: "The worker token is compared in constant time and kept out of the logs.", status: "in review" },
 ] as const;
 
 // Each era of the journey has its own waveform, drawn in a 72 x 30 box.
