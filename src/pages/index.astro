@@ -16,7 +16,7 @@ const now = journey[journey.length - 1];
   <div class="wrap budget">
     <div class="budget-card">
       <div>
-        <p class="claim">This website runs on <span class="live" data-energy="budget">30 milliwatt-hours</span> a day.</p>
+        <p class="claim">This website runs on <span class="live" data-energy="budget">100 milliwatt-hours</span> a day.</p>
         <p class="claim-sub">
           Every visit spends a little of it. The whole site dims as the day's energy runs down, and when it is spent,
           it goes to sleep until midnight UTC. It stays readable, it just stops glowing.
@@ -53,7 +53,7 @@ const now = journey[journey.length - 1];
       <p class="kicker">How it works</p>
       <h2 class="h2">The site is the demo.</h2>
       <ol class="how">
-        <li><h3>Measured</h3><p>The processor's energy counters give the machine's power. The containers serving this page are charged their share of it, by CPU time, every minute.</p></li>
+        <li><h3>Measured</h3><p>The processor's energy counters give the machine's power. The containers serving this page are charged their share of it, by CPU time, every minute. Corrected on 28 December 2026: numbers shown before were about 10 times too low.</p></li>
         <li><h3>Budgeted</h3><p>Today's watt-hours are compared with the site's daily budget. It is the same method <a href={projects[0].url}>joule-budget</a> uses for whole tenants.</p></li>
         <li><h3>Enforced</h3><p>When the budget is spent, the site sleeps until midnight UTC. Nothing breaks. The light goes out and the words stay.</p></li>
         <li><h3>Idle by default</h3><p>When nobody is reading, no copy of this site is running at all. Your visit just started one.</p></li>
@@ -233,7 +233,7 @@ const now = journey[journey.length - 1];
 
   function simulate(min: number) {
     setSimulating(true);
-    const budget = live?.budgetWh ?? 0.03;
+    const budget = live?.budgetWh ?? 0.1;
     // a full simulated day spends about 115% of the budget, so it runs out in the evening
     const usedWh = (cum[min] / cum[1439]) * budget * 1.15;
     const leftWh = Math.max(0, budget - usedWh);
