@@ -4,11 +4,11 @@ import { projects, contributions } from "../lib/site";
 
 const merged = contributions.filter((c) => c.status === "merged").length;
 ---
-<Base title="Work" description="Open-source controllers I wrote, and the fixes I sent upstream to Kepler, Capsule and Kamaji.">
+<Base title="Work" description="Open-source controllers I wrote, and the fixes and guides I sent upstream to Kepler, Capsule, Kamaji and Talos CSR Signer.">
   <div class="wrap head">
     <p class="kicker">Work</p>
     <h1 class="display small">Open source.</h1>
-    <p class="lede">Two controllers I wrote, and the fixes I sent to the projects I build on.</p>
+    <p class="lede">Two controllers I wrote, and the fixes and guides I sent to the projects I build on.</p>
   </div>
 
   <section class="block">
@@ -30,7 +30,7 @@ const merged = contributions.filter((c) => c.status === "merged").length;
   <section class="block">
     <div class="wrap">
       <div class="contrib-head">
-        <div><p class="kicker">Upstream</p><h2 class="h2">Fixes in other people's projects.</h2></div>
+        <div><p class="kicker">Upstream</p><h2 class="h2">Fixes and guides in other people's projects.</h2></div>
         <p class="count"><b>{merged}</b> merged · {contributions.length - merged} in review</p>
       </div>
       <ul class="prs">

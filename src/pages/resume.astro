@@ -3,6 +3,11 @@ import Base from "../layouts/Base.astro";
 import { person, summary, experience, education, certifications, skills, projects, contributions } from "../lib/site";
 
 const merged = contributions.filter((c) => c.status === "merged");
+// One line per project keeps the resume on one page; /work lists every contribution.
+const byProject = [...new Set(merged.map((c) => c.project))].map((name) => {
+  const all = merged.filter((c) => c.project === name);
+  return { ...all[0], count: all.length };
+});
 ---
 <Base title="Resume" description="Resume of Azzeddine Lachgar, DevOps engineer and Kubestronaut.">
   <div class="wrap actions no-print">
@@ -45,8 +50,8 @@ const merged = contributions.filter((c) => c.status === "merged");
         </div>
       ))}
       <div class="item">
-        <div class="item-head"><h3>Upstream fixes <span>merged</span></h3></div>
-        <ul>{merged.map((c) => <li><a href={c.url}>{c.project}</a>: {c.what}</li>)}</ul>
+        <div class="item-head"><h3>Upstream contributions <span>{merged.length} merged</span></h3></div>
+        <ul>{byProject.map((c) => <li><a href={c.url}>{c.project}</a>{c.count > 1 && ` (${c.count})`}: {c.what}</li>)}</ul>
       </div>
     </section>
 
