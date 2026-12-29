@@ -46,7 +46,7 @@ const byProject = [...new Set(merged.map((c) => c.project))].map((name) => {
       {projects.map((p) => (
         <div class="item">
           <div class="item-head"><h3><a href={p.url}>{p.name}</a> <span>author</span></h3></div>
-          <p>{p.line} {p.facts.join(". ")}.</p>
+          <p>{p.line} {p.facts.slice(0, 2).join(". ")}.</p>
         </div>
       ))}
       <div class="item">

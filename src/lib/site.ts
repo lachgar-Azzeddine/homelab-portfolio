@@ -76,8 +76,15 @@ export const projects = [
     name: "joule-budget",
     url: "https://github.com/lachgar-Azzeddine/joule-budget",
     line: "An energy budget for each Kubernetes tenant.",
-    body: "Quotas cap how much capacity a tenant can hold. joule-budget caps how much energy it spends. It measures each tenant's joules every minute, and when the daily budget runs out it puts the tenant to sleep: its control plane and workloads scale to zero, the tenant is cordoned, and its worker machines are powered off. Everything wakes at the next window. Since v0.2 it also shows each tenant's share of the power the machine draws just by being on.",
-    facts: ["Go, controller-runtime", "v0.2.0, Helm chart on ghcr.io", "Signed image and chart, SLSA provenance", "10-minute quickstart on kind"],
+    body: "Quotas cap how much capacity a tenant can hold. joule-budget caps how much energy it spends. It measures each tenant's joules every minute, and when the daily budget runs out it puts the tenant to sleep: its control plane and workloads scale to zero, the tenant is cordoned, and its worker machines are powered off. Everything wakes at the next window. It charges all the power above the machine's measured idle, and shows each tenant's share of that idle too.",
+    facts: ["Go, controller-runtime", "v0.3.0, Helm chart on ghcr.io", "Signed image and chart, SLSA provenance", "10-minute quickstart on kind"],
+  },
+  {
+    name: "joule-flame",
+    url: "https://github.com/lachgar-Azzeddine/joule-flame",
+    line: "Which function of which app uses the electricity.",
+    body: "A flame graph in joules. It joins eBPF samples of everything a Kubernetes node runs with the energy measured for that node, without changing any app. In its first test, two apps did the same work for a minute: one used 11 joules, the other 353. The graph pointed at the cause, a search pattern compiled again for every line.",
+    facts: ["Go, OpenTelemetry eBPF profiler, Pyroscope", "v0.1.0, Helm chart on ghcr.io", "Signed image and chart, SLSA provenance"],
   },
   {
     name: "kamaji-trustd",
@@ -100,6 +107,7 @@ export const contributions = [
   { project: "talos-csr-signer", url: "https://github.com/clastix/talos-csr-signer/pull/24", what: "The example deployment now uses the secrets its own files create.", status: "merged" },
   { project: "talos-csr-signer", url: "https://github.com/clastix/talos-csr-signer/pull/22", what: "The project's code checks pass again.", status: "merged" },
   { project: "Capsule", url: "https://github.com/projectcapsule/capsule/pull/2317", what: "Parallel creates can no longer push a tenant past its namespace quota.", status: "in review" },
+  { project: "OpenTelemetry", url: "https://github.com/open-telemetry/opentelemetry-ebpf-profiler/pull/2279", what: "When the eBPF profiler cannot start, its errors now name the setting to change.", status: "in review" },
   { project: "Argo Rollouts", url: "https://github.com/argoproj/argo-rollouts/pull/5262", what: "An experiment that asks for a Service it cannot have now says why.", status: "in review" },
 ] as const;
 
